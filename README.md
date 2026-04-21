@@ -16,7 +16,6 @@ The project is designed for a training or capstone SAP system and focuses on a c
 Exception-Based-Inventory-Alert-System/
 |- README.md
 |- .gitignore
-|- SUBMISSION_CHECKLIST.md
 |- assets/
 |  |- exports/
 |  |  `- .gitkeep
@@ -29,8 +28,6 @@ Exception-Based-Inventory-Alert-System/
 |  |- 04-test-scenarios.md
 |  |- 05-report-alignment.md
 |  `- 06-github-upload-guide.md
-|- submission/
-|  `- 2330039_Rayan_SAP_ABAP.pdf
 |- samples/
 |  `- demo_scenarios.csv
 `- src/
