@@ -1,0 +1,12 @@
+# Local editor noise
+.vscode/
+.idea/
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini
+
+# Generated evidence you may add later
+assets/screenshots/
+assets/exports/
+

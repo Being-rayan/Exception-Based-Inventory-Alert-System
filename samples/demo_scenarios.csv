@@ -1,0 +1,6 @@
+scenario,matnr,maktx,werks,lgort,labst,min_threshold,max_threshold,last_movement_date,expected_alert,recommendation
+UNDERSTOCK_DEMO,MAT1001,Bearing Assembly,1000,0001,5,10,500,20260415,UNDERSTOCK,Reorder or replenish stock
+OVERSTOCK_DEMO,MAT1002,Valve Kit,1000,0001,750,10,500,20260418,OVERSTOCK,Review excess inventory
+NO_MOVEMENT_DEMO,MAT1003,Legacy Seal,1000,0001,120,10,500,20251201,NO_MOVEMENT_RISK,Review non-moving stock
+NORMAL_DEMO,MAT1004,Pump Housing,1000,0001,85,10,500,20260410,NORMAL,Stock within threshold
+
