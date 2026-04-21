@@ -78,10 +78,6 @@ Follow [docs/03-deployment-guide.md](docs/03-deployment-guide.md) to create the 
 
 - GitHub repository content: upload the full folder [Exception-Based-Inventory-Alert-System](.</>)
 - Project ZIP for the form: use the packaged archive generated from this folder
-- PDF documentation: the current report is also included under [submission/2330039_Rayan_SAP_ABAP.pdf](submission/2330039_Rayan_SAP_ABAP.pdf)
-
-Before final submission, complete the checklist in [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md).
-
 ## Important Note
 
 This repository is written to be realistic and defensible in a capstone setting, but it still depends on the SAP system where you import it:
