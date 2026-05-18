@@ -1,16 +1,86 @@
 # Exception-Based Inventory Alert System using SAP ABAP
 
-This repository contains a GitHub-ready capstone implementation of the project described in the PDF report: an SAP ABAP report that detects abnormal inventory situations and displays them in an ALV output.
+This repository contains a GitHub-ready capstone implementation of an SAP ABAP inventory exception report. The project focuses on detecting abnormal inventory situations and displaying the results through an interactive ALV output.
 
-The project is designed for a training or capstone SAP system and focuses on a custom executable report that:
+The solution is designed for a training or capstone SAP system and implements a custom executable ABAP report for plant-wise and storage-location-wise inventory analysis.
+
+**Suggested Repository Name:** `exception-based-inventory-alert-system-abap`
+
+**Tagline:** `SAP ABAP inventory exception reporting with ALV-based alerts.`
+
+---
+
+# Project Overview
+
+The Exception-Based Inventory Alert System is an SAP ABAP report that helps identify inventory issues such as understock, overstock, and no-movement risk.
+
+The report reads material stock data by plant and storage location, applies user-defined threshold values, classifies inventory conditions, and displays the results in an ALV report. It also includes ABAP Unit tests for validating the core classification logic.
+
+This repository improves the original PDF-based concept by providing an actual working ABAP implementation, structured documentation, sample scenarios, and deployment guidance.
+
+---
+
+# Key Features
 
 - Reads material stock by plant and storage location
-- Flags understock and overstock conditions using user-defined thresholds
-- Optionally identifies no-movement risk using latest material document posting dates
-- Displays the results in an interactive ALV report
-- Includes ABAP Unit tests for the core classification logic
+- Detects understock and overstock conditions using user-defined thresholds
+- Identifies no-movement risk using latest material document posting dates
+- Generates inventory action recommendations
+- Displays output in an interactive ALV report
+- Includes ABAP Unit tests for classification logic
+- Provides structured documentation for overview, design, deployment, and testing
+- Suitable for capstone submission, screenshots, and viva explanation
 
-## Repository Structure
+---
+
+# Main SAP Object
+
+```text
+Report Name: ZINV_EXCEPTION_INVENTORY_ALERT
+Object Type: Executable ABAP Report
+```
+
+---
+
+# Alert Categories
+
+The report classifies inventory records into the following categories:
+
+- `UNDERSTOCK`
+- `OVERSTOCK`
+- `NO_MOVEMENT_RISK`
+- `NORMAL`
+
+---
+
+# Functional Scope
+
+The report supports:
+
+- Plant-wise inventory analysis
+- Storage-location-wise inventory analysis
+- Material-level stock exception detection
+- Threshold-based inventory classification
+- No-movement risk identification
+- ALV-based reporting
+- Business-rule validation through ABAP Unit tests
+
+---
+
+# SAP Tables Used
+
+| Table | Purpose |
+|---|---|
+| `MARA` | General material master data |
+| `MAKT` | Material descriptions |
+| `MARC` | Plant-specific material data |
+| `MARD` | Storage-location stock data |
+| `MSEG` | Material document item data |
+| `MKPF` | Material document header data |
+
+---
+
+# Repository Structure
 
 ```text
 Exception-Based-Inventory-Alert-System/
@@ -34,58 +104,106 @@ Exception-Based-Inventory-Alert-System/
    `- zinv_exception_inventory_alert.prog.abap
 ```
 
-## Main SAP Object
+---
 
-- Report name: `ZINV_EXCEPTION_INVENTORY_ALERT`
-- Type: Executable ABAP report
+# Core Workflow
 
-## Functional Scope
+```text
+User enters selection criteria
+        |
+ABAP report reads material and stock data
+        |
+Threshold rules are applied
+        |
+Inventory status is classified
+        |
+Recommendations are generated
+        |
+Results are displayed in ALV output
+        |
+ABAP Unit tests validate core logic
+```
 
-The report supports the following use cases:
+---
 
-- Plant-wise and storage-location-wise inventory analysis
-- Material-level stock exception detection
-- Recommendation generation for inventory action
-- ALV-based reporting suitable for screenshots and viva explanation
+# Import And Run
 
-Alert categories implemented:
+Follow the deployment guide below to create and run the report in SAP GUI or ABAP Development Tools:
 
-- `UNDERSTOCK`
-- `OVERSTOCK`
-- `NO_MOVEMENT_RISK`
-- `NORMAL`
+```text
+docs/03-deployment-guide.md
+```
 
-## SAP Tables Used
+Main source file:
 
-- `MARA`: General material master data
-- `MAKT`: Material descriptions
-- `MARC`: Plant-specific material data
-- `MARD`: Storage-location stock data
-- `MSEG` and `MKPF`: Material document items and headers for latest movement date
+```text
+src/zinv_exception_inventory_alert.prog.abap
+```
 
-## What Makes This Repo Better Than the Original PDF-Only Submission
+---
 
-- The PDF described a concept; this repository provides the actual ABAP implementation.
-- The classification logic in code now matches the project narrative more closely.
-- The report includes ABAP Unit coverage for the business-rule engine.
-- The documentation is separated into overview, technical design, deployment, and testing.
+# Test Scenarios
 
-## Import and Run
+Sample test scenarios are provided in:
 
-Follow [docs/03-deployment-guide.md](docs/03-deployment-guide.md) to create the report in SAP GUI or ABAP Development Tools.
+```text
+samples/demo_scenarios.csv
+```
 
-## Upload Workflow
+Detailed testing documentation is available in:
 
-- GitHub repository content: upload the full folder [Exception-Based-Inventory-Alert-System](.</>)
-- Project ZIP for the form: use the packaged archive generated from this folder
-## Important Note
+```text
+docs/04-test-scenarios.md
+```
 
-This repository is written to be realistic and defensible in a capstone setting, but it still depends on the SAP system where you import it:
+---
 
-- Table availability and field behavior can differ between ECC and S/4HANA systems.
-- The no-movement logic uses `MSEG` and `MKPF`, which are typical in classic ABAP training landscapes.
-- If your system has a different material document model, only the last-movement query may need adjustment.
+# What This Project Demonstrates
 
-## Suggested GitHub Repository Name
+- SAP ABAP report development
+- Inventory exception detection logic
+- ALV-based business reporting
+- Material master and stock table usage
+- Threshold-based decision rules
+- No-movement risk analysis
+- ABAP Unit testing
+- Capstone-ready documentation and repository structure
 
-`exception-based-inventory-alert-system-abap`
+---
+
+# Improvements Over The Original PDF Concept
+
+- Converts the PDF-only concept into an actual ABAP implementation
+- Aligns the code logic with the project narrative
+- Adds ABAP Unit coverage for the business-rule engine
+- Separates documentation into overview, technical design, deployment, testing, and upload guidance
+- Provides sample scenarios for explanation and validation
+- Makes the project GitHub-ready and easier to evaluate
+
+---
+
+# Upload Workflow
+
+Upload the complete project folder to GitHub:
+
+```text
+Exception-Based-Inventory-Alert-System
+```
+
+For academic or submission forms, create and upload a ZIP archive of the same folder.
+
+---
+
+# Important Note
+
+This project is written to be realistic and defensible in a capstone or SAP training environment. Actual behavior may depend on the SAP system where the report is imported.
+
+- Table availability and field behavior may differ between ECC and S/4HANA systems
+- The no-movement logic uses `MSEG` and `MKPF`, which are common in classic ABAP training systems
+- If the target system uses a different material document model, the latest-movement query may need adjustment
+
+---
+
+# Author
+
+Rayan Qamar
